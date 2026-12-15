@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="light" name="color-scheme"/>
 <title>(교사용) 서류 작성에 대한 제언</title>
-<meta name="version" content="ver.20261215 - 05"/>
+<meta name="version" content="ver.20261215 - 06"/>
 <script>document.documentElement.classList.add('starting')</script>
 <style>
 @media screen {
@@ -778,7 +778,7 @@ html[data-view="mobile"] #formatSwitch .to-pc{display:block}
  html[data-view="mobile"]{--bar-space:calc(59px + max(5px,env(safe-area-inset-bottom)));--side:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));--rail-w:0px;--rail-gap:0px;background:#0a1139;overflow:hidden}
  html[data-view="mobile"] body{width:100%;margin:0;min-height:0;height:100svh;height:100dvh;padding:0;overflow:hidden}
  html[data-view="mobile"] main{
-   width:min(100%,490px);height:calc(100% - var(--bar-space));padding:8px var(--side) 0;
+   width:min(100%,1200px);height:calc(100% - var(--bar-space));padding:8px var(--side) 0;
    margin:0 auto;align-content:start;grid-auto-rows:max-content;gap:14px;
    overflow:auto;overflow-anchor:none;overscroll-behavior:contain;scrollbar-width:none;scroll-padding-top:8px;
  }
@@ -941,7 +941,6 @@ html[data-view="mobile"] #formatSwitch .to-pc{display:block}
  html[data-view="mobile"] .qr-card.holding::after{transform:scaleX(1);transition:transform .6s linear}
 }
 @media screen and (max-height:500px) and (min-aspect-ratio:3/2){
- html[data-view="mobile"] body.present main:has(#cover:not([hidden])){width:min(100%,820px)}
  html[data-view="mobile"] #cover{padding-block:48px 9px}
  html[data-view="mobile"] #cover .cover-layout{grid-template-columns:1.4fr 1fr;gap:8px}
  html[data-view="mobile"] #cover .cover-copy{gap:5px}
@@ -950,6 +949,120 @@ html[data-view="mobile"] #formatSwitch .to-pc{display:block}
  html[data-view="mobile"] #cover .qr-card{width:clamp(114px,33dvh,150px);gap:3px}
  html[data-view="mobile"] #cover .slide-footer{margin-top:4px}
  html[data-view="mobile"] #formatSwitch{top:5px}
+}
+/* Keep the rail at the edge of the reading area, also on large monitors. */
+@media screen {
+ html[data-view="pc"] body {
+  --side-width:var(--rail-w);
+  --side-gap:14px;
+  --space:calc(var(--side-width) + var(--side-gap));
+  --outer:max(var(--rail-gap), (100% - 1520px - var(--space)) / 2);
+  display:flow-root; /* Keep the main margin inside the viewport on short slides. */
+  padding-left:var(--space);
+ }
+ html[data-view="pc"] main{width:min(1520px,calc(100% - 2 * var(--rail-gap)))}
+ html[data-view="pc"] .drawer{
+  left:var(--outer);height:min(650px,calc(100svh - 32px));will-change:auto;contain:layout;
+  transition:background-color .15s;
+ }
+ html[data-view="pc"] .menu-open .drawer{padding-block:8px}
+ html[data-view="pc"] .drawer :is(.drawer-actions,.drawer-footer){transition:opacity .15s}
+ html[data-view="pc"] .chrome .nav-toggle{display:none}
+ html[data-view="pc"] :is(.chrome,.reveal-handle){left:calc(50% + var(--space) / 2)}
+ html[data-view="pc"] .autoplay{right:calc(var(--outer) + 8px)}
+ html[data-view="pc"] :is(.slide-footer,.sheet-footer) .folio{margin-right:14px}
+ html[data-view="pc"] #cover{backdrop-filter:none;-webkit-backdrop-filter:none}
+ /* Same pulse and glow, without invalidating text layout every frame. */
+ html[data-view="pc"] :is(#cover,#closing) .portal-password{animation-name:access-glow}
+ @keyframes access-glow{
+  0%,100%{opacity:1;filter:drop-shadow(0 0 8px #ffdf7780)}
+  50%{opacity:.42;filter:drop-shadow(0 0 0 #ffdf7700)}
+ }
+}
+@media screen and (min-width:1280px){
+ html[data-view="pc"] body.menu-pinned{--side-width:var(--drawer-w)}
+}
+@media screen and (min-width:2112px){
+ /* There is room in the margin to open outwards without moving the slide. */
+ html[data-view="pc"] body.menu-pinned{--side-width:var(--rail-w)}
+ html[data-view="pc"] .menu-open .drawer{left:calc(var(--outer) + var(--rail-w) - var(--drawer-w))}
+ html[data-view="pc"] .menu-open .drawer-head{flex-direction:row;justify-content:space-between}
+}
+@media screen and (max-width:1140px){
+ html[data-view="pc"] .chrome .nav-title{display:none}
+}
+@media screen and (min-width:1280px) and (max-width:1399px){
+ html[data-view="pc"] .menu-pinned .chrome .nav-title{display:none}
+}
+@media screen and (min-width:681px) and (max-width:760px){
+ html[data-view="pc"] :is(.chrome,.reveal-handle){left:calc(50% + var(--space) / 2 + 24px)}
+}
+@media screen and (max-width:1279px){
+ html[data-view="pc"] .drawer{top:calc(50% - 38px);max-height:calc(100svh - 100px)}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ html[data-view="pc"] .menu-open .drawer{animation:open-rail .18s ease-out}
+ @keyframes open-rail{from{opacity:.82}to{opacity:1}}
+}
+/* Mobile controls stay compact; the reading surface follows the available width. */
+@media screen and (min-width:540px){
+ html[data-view="mobile"] body{--base:clamp(15px,1.9vw,19px)}
+ html[data-view="mobile"] .sheet{--pad:clamp(22px,4vw,48px)}
+ html[data-view="mobile"] .phone-step{grid-template-columns:32px minmax(0,1fr) minmax(160px,36%);align-items:center;column-gap:13px}
+ html[data-view="mobile"] .phone-step img{grid-column:3;width:100%;justify-self:center}
+ html[data-view="mobile"] .phone-step:last-child img{width:100%}
+ html[data-view="mobile"] .phone-directions{max-width:850px;margin:auto;gap:22px}
+ html[data-view="mobile"] .phone-step p{text-wrap:pretty}
+ html[data-view="mobile"] #view-guide .view-body{padding-inline:0}
+ html[data-view="mobile"] .uni-evidence-image{width:min(100%,470px);height:auto;max-height:none;justify-self:center;align-self:start}
+ html[data-view="mobile"] .uni-evidence-image img{max-height:65dvh}
+ html[data-view="mobile"] .drawer #desktopNav{scrollbar-gutter:stable}
+ html[data-view="mobile"] body.menu-open .drawer{width:min(550px,calc(100% - 2 * var(--side)))}
+}
+@media screen and (min-width:610px) and (min-height:501px){
+ html[data-view="mobile"] #cover .cover-layout{grid-template-columns:1.32fr 1fr;gap:clamp(14px,3vw,46px)}
+ html[data-view="mobile"] #cover .cover-copy h1{font-size:clamp(34px,6.1vw,72px);line-height:1.2}
+ html[data-view="mobile"] #cover .cover-sub{font-size:clamp(16px,2.35vw,24px)}
+ html[data-view="mobile"] #cover .qr-card{width:min(100%,clamp(165px,26vw,300px),42dvh);padding:clamp(12px,2vw,20px)}
+ html[data-view="mobile"] #cover .qr-label{font-size:clamp(13px,1.65vw,18px)}
+ html[data-view="mobile"] #cover .qr-hint{font-size:clamp(12px,1.5vw,16px)}
+}
+@media screen and (min-width:700px){
+ html[data-view="mobile"] .uni-evidence-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(16px,3vw,36px)}
+ html[data-view="mobile"] .uni-evidence-copy{min-width:0}
+ html[data-view="mobile"] .uni-evidence-copy h3{font-size:clamp(22px,3.2vw,34px)}
+ html[data-view="mobile"] .sheet .sheet-header h2{font-size:clamp(25px,3.5vw,40px)}
+ html[data-view="mobile"] .uni-evidence-image img{max-height:clamp(260px,64dvh,670px)}
+ html[data-view="mobile"] .sheet .case-legend{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html[data-view="mobile"] .english-original,html[data-view="mobile"] .case-record{max-width:900px}
+}
+@media screen and (max-height:500px){
+ html[data-view="mobile"] #cover .qr-card{padding:8px}
+ html[data-view="mobile"] #cover .qr-label{font-size:12px;white-space:nowrap}
+ html[data-view="mobile"] .uni-evidence-image .uni-enlarge{order:-1}
+}
+@media screen and (min-width:760px) and (max-height:500px){
+ html[data-view="mobile"] .sheet{padding-block:16px}
+ html[data-view="mobile"] .sheet .sheet-header{gap:4px;margin-bottom:12px}
+ html[data-view="mobile"] .sheet .sheet-body{gap:14px}
+ html[data-view="mobile"] #view-guide .phone-directions{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
+ html[data-view="mobile"] #view-guide .phone-step{grid-template-columns:24px 1fr;gap:8px;align-items:start}
+ html[data-view="mobile"] #view-guide .phone-step img{grid-column:1/-1;width:min(100%,190px)}
+ html[data-view="mobile"] #view-guide .phone-step svg{width:24px;height:24px}
+ html[data-view="mobile"] #view-guide .phone-step h3{margin-top:0}
+ html[data-view="mobile"] #view-guide .phone-step p{font-size:14px}
+}
+/* Blend soft edges in the gradient itself instead of filtering the entire moving layer. */
+@media screen{
+ html[data-view="pc"] .ambient-field i{filter:none}
+ html[data-view="pc"] .dream-ribbon{
+  filter:none;
+  mask-image:radial-gradient(ellipse closest-side,#000 47%,#000e 66%,#0009 82%,#0003 94%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse closest-side,#000 47%,#000e 66%,#0009 82%,#0003 94%,transparent 100%);
+ }
+ html[data-view="pc"] .dream-ribbon.r3{mask-image:none;-webkit-mask-image:none}
+ html[data-view="pc"] .dream-stars{filter:none}
+
 }
 </style>
 </head>
@@ -1026,8 +1139,8 @@ html[data-view="mobile"] #formatSwitch .to-pc{display:block}
 </div>
 <div class="view-layout">
 <figure class="view-demo">
-<div class="view-preview"><img decoding="async" loading="lazy" alt="실제 발표 화면: 본문을 클릭하여 다음 슬라이드로 이동하고, 하단 메뉴 또는 오른쪽 아래 자동 재생 버튼으로 제어합니다." width="1100" height="618" src="assets/presentation-c98527e02d.jpg"/><span class="view-click-callout"><svg aria-hidden="true" fill="none" viewbox="0 0 32 32"><path d="M8 4l17 15-9 1-4 8z" fill="white" stroke="#122557" stroke-linejoin="round" stroke-width="1.7"></path><path d="M23 4v6M30 9l-4 3" stroke="#ffd85d" stroke-linecap="round" stroke-width="2.2"></path></svg>본문 클릭</span></div>
-<div class="view-control-crop"><img decoding="async" loading="lazy" alt="실제 하단 내비게이션의 이전 및 다음 버튼과 오른쪽 원형 자동 재생 버튼" width="776" height="93" src="assets/controls-95dc27b6a1.jpg"/><span class="view-control-label">하단 이동 메뉴</span><span class="view-timer-label">자동 재생</span></div>
+<div class="view-preview"><img decoding="async" loading="lazy" alt="실제 발표 화면: 본문을 클릭하여 다음 슬라이드로 이동하고, 하단 메뉴 또는 오른쪽 아래 자동 재생 버튼으로 제어합니다." width="1100" height="618" src="assets/presentation-d2a78ffa18.jpg"/><span class="view-click-callout"><svg aria-hidden="true" fill="none" viewbox="0 0 32 32"><path d="M8 4l17 15-9 1-4 8z" fill="white" stroke="#122557" stroke-linejoin="round" stroke-width="1.7"></path><path d="M23 4v6M30 9l-4 3" stroke="#ffd85d" stroke-linecap="round" stroke-width="2.2"></path></svg>본문 클릭</span></div>
+<div class="view-control-crop"><img decoding="async" loading="lazy" alt="실제 하단 내비게이션의 이전 및 다음 버튼과 오른쪽 원형 자동 재생 버튼" width="812" height="82" src="assets/controls-8b9c9654bc.jpg"/><span class="view-control-label">하단 이동 메뉴</span><span class="view-timer-label">자동 재생</span></div>
 </figure>
 <div class="view-methods">
 <div class="view-method"><div class="view-icon"><svg aria-hidden="true" fill="none" viewbox="0 0 32 32"><rect height="16" rx="3" stroke="currentColor" stroke-width="2" width="26" x="3" y="8"></rect><path d="M8 13h1m4 0h1m4 0h1m4 0h1M8 18h1m4 0h11" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path></svg></div><div><h3>키보드로 이동</h3><div class="view-keys"><kbd>←</kbd><kbd>→</kbd><kbd class="space">Space</kbd></div><p><mark>← 이전, → 다음</mark> / 스페이스바는 다음</p></div></div>
@@ -1035,7 +1148,7 @@ html[data-view="mobile"] #formatSwitch .to-pc{display:block}
 <div class="view-method"><div class="view-icon"><svg aria-hidden="true" fill="none" viewbox="0 0 32 32"><circle cx="16" cy="16" r="12" stroke="currentColor" stroke-opacity=".28" stroke-width="3"></circle><path d="M16 4a12 12 0 1 1-12 12" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path><path d="M13 11v10m6-10v10" stroke="currentColor" stroke-linecap="round" stroke-width="3.5"></path></svg></div><div><h3>자동으로 이동</h3><p><mark>15초마다 자동 전환.</mark> 오른쪽 아래 원형 버튼 또는 <kbd>P</kbd>로 멈추거나 다시 재생합니다.</p></div></div>
 </div>
 </div>
-<div class="view-tip"><svg aria-hidden="true" class="icon"><use href="#i-menu"></use></svg><span>마우스를 움직이면 하단 메뉴가 나타납니다. <b>목록 보기</b>로 원하는 페이지에 바로 이동할 수 있습니다.</span><button class="view-start btn" data-jump="intro" type="button">연수 시작 <svg aria-hidden="true" class="icon"><use href="#i-right"></use></svg></button></div>
+<div class="view-tip"><svg aria-hidden="true" class="icon"><use href="#i-menu"></use></svg><span>왼쪽 메뉴에 마우스를 올리면 <b>발표 목록</b>이 펼쳐집니다. 제목을 눌러 원하는 장으로 이동하세요.</span><button class="view-start btn" data-jump="intro" type="button">연수 시작 <svg aria-hidden="true" class="icon"><use href="#i-right"></use></svg></button></div>
 </div>
 <footer class="slide-footer"><span>Copyright @ 2026 동대부고 라이언</span><span class="folio">02 <i>/</i> 44</span></footer>
 </section>
@@ -1237,23 +1350,18 @@ html[data-view="mobile"] #formatSwitch .to-pc{display:block}
 'use strict';
 const html=document.documentElement, body=document.body, pages=[...document.querySelectorAll('.sheet')], nav=document.querySelector('#desktopNav'), chrome=document.querySelector('.chrome'), drawer=document.querySelector('.drawer'), toggle=document.querySelector('.nav-toggle'), handle=document.querySelector('.reveal-handle'), prev=document.querySelector('#prev'), next=document.querySelector('#next'), toast=document.querySelector('.toast');
 const groups=[['INTRO','인트로'],['WHY','서류 작성의 중요성'],['TIP 01','스마트한 AI 활용'],['GUIDE','대학별 평가 포인트'],['TIP 02','양식 구성'],['TIP 03','채우기용 기록 지양'],['TIP 04','육하원칙'],['TIP 05','합리적 의구심과 판단'],['TIP 06','활동의 연계성'],['CASE','예시 분석'],['FINAL','최종 점검'],['REFERENCE','나도 입학사정관'],['END','감사합니다']];
-let autoplay=true, elapsed=0, lastTick=performance.now(), active=0,single=true,hideTimer=0,toastTimer=0,tracking=false,menuOpen=false,lastWheel=0,touchStart=null,scrollIntentUntil=0,highlightObserver=null;
+let autoplay=true, elapsed=0, lastTick=performance.now(), active=0,single=true,hideTimer=0,toastTimer=0,tracking=false,menuOpen=false,touchStart=null,scrollIntentUntil=0,highlightObserver=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, pad=n=>String(n).padStart(2,'0');
 html.classList.add('js');
 // Use the same breakpoints for automatic, mobile and desktop reading.
-const layoutQuery=matchMedia('(max-width:680px), (max-height:500px) and (max-width:1000px) and (pointer:coarse)');
+const layoutQuery=matchMedia('(max-width:680px), (max-height:600px) and (max-width:1100px) and (pointer:coarse)');
+const startedOnPhone=layoutQuery.matches&&matchMedia('(pointer:coarse)').matches;
 const viewport=document.querySelector('meta[name="viewport"]'), nativeViewport=viewport.content;
 const formatSwitch=document.getElementById('formatSwitch');
-const screenRules=[];
-for(const style of document.querySelectorAll('style')){
- for(const rule of style.sheet.cssRules){
-  if(rule.type===CSSRule.MEDIA_RULE&&/width:/.test(rule.media.mediaText))
-   screenRules.push([rule,rule.media.mediaText]);
- }
-}
+
 let choice=new URLSearchParams(location.search).get('view');
 function applyFormat(){
- const compact=choice==='mobile'||(choice!=='pc'&&layoutQuery.matches);
+ const compact=choice==='mobile'||(choice!=='pc'&&(startedOnPhone||layoutQuery.matches));
  const mode=compact?'mobile':'pc';
  if(html.dataset.view===mode)return;
  html.dataset.view=mode;
@@ -1262,15 +1370,7 @@ function applyFormat(){
  if(menuOpen)closeMenu(false);
  viewport.content=compact?nativeViewport+', minimum-scale=1, maximum-scale=1, user-scalable=no':
    choice==='pc'?'width=1280, viewport-fit=cover':nativeViewport;
- // A manual switch uses the existing phone styles even on a wide screen.
- for(const [rule,query] of screenRules){
-  const selected=compact?query.replace(/\((min|max)-width:\s*(\d+)px\)/g,(all,side,n)=>{
-   if(+n<480)return all;
-   const matches=side==='min'?480>=+n:480<=+n;
-   return matches?'(min-width: 0px)':'(max-width: 0px)';
-  }):query;
-  if(rule.media.mediaText!==selected)rule.media.mediaText=selected;
- }
+
  formatSwitch.querySelector('span').textContent=compact?'PC 버전':'모바일 버전';
  document.querySelector('.qr-card').setAttribute('aria-label',compact?'길게 눌러 라이언의 대입 포털 열기':'라이언의 대입 포털 열기');
 }
@@ -1323,19 +1423,19 @@ groups.forEach((g,i)=>{
  }
  nav.append(div);
 });
-function showChrome(){if(!body.classList.contains('chrome-visible'))body.classList.add('chrome-visible');clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(nearBottom||chrome.matches(':hover')||chrome.contains(document.activeElement)){showChrome();return;}body.classList.remove('chrome-visible')},2400)}
+function showChrome(){if(html.dataset.view==='mobile')return;if(!body.classList.contains('chrome-visible'))body.classList.add('chrome-visible');clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(nearBottom||chrome.matches(':hover')||chrome.contains(document.activeElement)){showChrome();return;}body.classList.remove('chrome-visible')},2400)}
 function keepActiveVisible(){if(html.dataset.view==='mobile'&&!menuOpen)return;const a=nav.querySelector(menuOpen?'.active':'.nav-main.group-active');if(!a)return;const ar=a.getBoundingClientRect(),nr=nav.getBoundingClientRect();if(ar.bottom>nr.bottom)nav.scrollTop+=ar.bottom-nr.bottom+5;else if(ar.top<nr.top)nav.scrollTop-=nr.top-ar.top+5;}
 function syncMenu(){
- const opening=!menuOpen&&(pinned||hovered);
+ const wasOpen=menuOpen,opening=!menuOpen&&(pinned||hovered);
  menuOpen=pinned||hovered;
  if(opening&&html.dataset.view==='mobile'){
   expandChapter(nav.querySelector('.nav-main.group-active + .nav-expand'));
  }
  body.classList.toggle('menu-open',menuOpen);body.classList.toggle('menu-pinned',pinned);drawer.inert=false;drawer.removeAttribute('aria-hidden');for(const btn of [toggle,railButton]){btn.setAttribute('aria-expanded',String(menuOpen));btn.setAttribute('aria-pressed',String(pinned));btn.title=pinned?'목록 고정 해제':'목록 보기 고정';if(html.dataset.view==='mobile')btn.title=menuOpen?'목록 닫기':'목록 보기';btn.setAttribute('aria-label',btn.title)}if(html.dataset.view!=='mobile'||opening)requestAnimationFrame(keepActiveVisible);
- if(menuOpen&&html.dataset.view!=='mobile')setTimeout(keepActiveVisible,340);
+ if(wasOpen!==menuOpen)syncClock();
 }
 function openMenu(){pinned=!pinned;if(!pinned){hovered=false;suppressHover=drawer.matches(':hover')}else suppressHover=false;syncMenu();showChrome()}
-function closeMenu(restore=true){pinned=false;hovered=false;suppressHover=drawer.matches(':hover');syncMenu();if(restore){toggle.focus({preventScroll:true})}else if(drawer.contains(document.activeElement))document.activeElement.blur();showChrome()}
+function closeMenu(restore=true){pinned=false;hovered=false;suppressHover=drawer.matches(':hover');syncMenu();if(restore){(html.dataset.view==='mobile'?toggle:railButton).focus({preventScroll:true})}else if(drawer.contains(document.activeElement))document.activeElement.blur();showChrome()}
 drawer.addEventListener('pointerenter',e=>{if(html.dataset.view==='mobile'||e.pointerType==='touch'||suppressHover)return;clearTimeout(railLeaveTimer);railLeaveTimer=0;hovered=true;syncMenu();showChrome()});drawer.addEventListener('pointerleave',()=>{clearTimeout(railLeaveTimer);railLeaveTimer=setTimeout(()=>{railLeaveTimer=0;if(!drawer.matches(':hover')){hovered=false;suppressHover=false;syncMenu()}},180)});
 drawer.addEventListener('focusin',e=>{if(html.dataset.view!=='mobile'&&e.target.matches(':focus-visible')&&!suppressHover){hovered=true;syncMenu()}});drawer.addEventListener('focusout',e=>{if(!drawer.contains(e.relatedTarget)&&!drawer.matches(':hover')){hovered=false;suppressHover=false;syncMenu()}});
 syncMenu();
@@ -1413,6 +1513,7 @@ function cancelHold(){
  clearTimeout(qrHold.timer);
  qr.classList.remove('holding');
  qrHold=null;
+ syncClock();
 }
 qr.addEventListener('pointerdown',e=>{
  if(!mobileReading()||!e.isPrimary||e.button!==0||menuOpen)return;
@@ -1422,7 +1523,7 @@ qr.addEventListener('pointerdown',e=>{
   cancelHold();
   if(mobileReading()&&!menuOpen&&!document.hidden&&active===0)location.assign(qr.href);
  },600);
- qrHold={timer,x:e.clientX,y:e.clientY};
+ qrHold={timer,x:e.clientX,y:e.clientY};syncClock();
 });
 qr.addEventListener('pointermove',e=>{
  if(qrHold&&Math.hypot(e.clientX-qrHold.x,e.clientY-qrHold.y)>10)cancelHold();
@@ -1458,10 +1559,10 @@ function go(i,options={}){
  else if(!highlightObserver)revealVisible();
  try{history.replaceState(null,'','#'+p.id)}catch(e){}
  if(!options.initial&&!options.auto)showChrome();
- timer.classList.toggle('at-end',i===pages.length-1);renderTimer();
+ timer.classList.toggle('at-end',i===pages.length-1);renderTimer();syncClock();
 }
 function track(){
- tracking=false;revealVisible();
+ tracking=false;if(!highlightObserver)revealVisible();
  if(single||Date.now()<scrollIntentUntil)return;
  const line=Math.min(200,innerHeight*.28);
  let low=0,high=pages.length;
@@ -1490,9 +1591,40 @@ prev.addEventListener('click',()=>{go(active-1);prev.blur()});next.addEventListe
  window.print();
 });
 window.addEventListener('beforeprint',()=>pages.forEach((_,i)=>prepare(i,true)));document.querySelector('.check-reset').addEventListener('click',()=>document.querySelectorAll('#checklistItems input').forEach(c=>c.checked=false));
-window.addEventListener('pointermove',e=>{if(html.dataset.view==='mobile'||e.pointerType==='touch')return;nearBottom=e.clientY>innerHeight-90;showChrome();const r=drawer.getBoundingClientRect();const inY=e.clientY>=r.top-18&&e.clientY<=r.bottom+18;const near=inY&&e.clientX<=r.right+22&&e.clientX>=Math.max(0,r.left-20);if(near){clearTimeout(railLeaveTimer);railLeaveTimer=0;if(!hovered&&!pinned&&!suppressHover){hovered=true;syncMenu()}}else{if(suppressHover&&!drawer.matches(':hover'))suppressHover=false;if(hovered&&!pinned&&!railLeaveTimer){railLeaveTimer=setTimeout(()=>{railLeaveTimer=0;if(!drawer.matches(':hover')){hovered=false;syncMenu()}},180)}}},{passive:true});window.addEventListener('pointerout',e=>{if(!e.relatedTarget){nearBottom=false;hovered=false;suppressHover=false;clearTimeout(railLeaveTimer);railLeaveTimer=0;syncMenu();showChrome()}},{passive:true});handle.addEventListener('pointerenter',showChrome,{passive:true});chrome.addEventListener('pointerenter',showChrome,{passive:true});window.addEventListener('pointerdown',showChrome,{passive:true});window.addEventListener('scroll',()=>{showChrome();if(!tracking){tracking=true;requestAnimationFrame(track)}},{passive:true});window.addEventListener('resize',()=>{if(!tracking){tracking=true;requestAnimationFrame(track)}});
+// The drawer already handles pointerenter and pointerleave. No layout read on mousemove.
+let motionFrame=0;
+window.addEventListener('pointermove',e=>{
+ if(html.dataset.view==='mobile'||e.pointerType==='touch')return;
+ nearBottom=e.clientY>innerHeight-90;
+ if(!motionFrame)motionFrame=requestAnimationFrame(()=>{motionFrame=0;showChrome()});
+},{passive:true});
+window.addEventListener('pointerout',e=>{if(!e.relatedTarget){nearBottom=false;hovered=false;suppressHover=false;clearTimeout(railLeaveTimer);railLeaveTimer=0;syncMenu();showChrome()}},{passive:true});handle.addEventListener('pointerenter',showChrome,{passive:true});chrome.addEventListener('pointerenter',showChrome,{passive:true});window.addEventListener('pointerdown',showChrome,{passive:true});window.addEventListener('scroll',()=>{showChrome();if(!tracking){tracking=true;requestAnimationFrame(track)}},{passive:true});window.addEventListener('resize',()=>{if(!tracking){tracking=true;requestAnimationFrame(track)}});
 window.addEventListener('keydown',e=>{if(evidenceDialog.open)return;showChrome();if(e.key==='Escape'){if(menuOpen){closeMenu();e.preventDefault()}else{nearBottom=false;clearTimeout(hideTimer);body.classList.remove('chrome-visible');if(chrome.contains(document.activeElement))document.activeElement.blur()}return}if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','SELECT','BUTTON','A','SUMMARY'].includes(document.activeElement.tagName))return;if(['ArrowRight','PageDown'].includes(e.key)||(single&&e.key===' '&&!e.shiftKey)){e.preventDefault();go(active+1)}else if(['ArrowLeft','PageUp'].includes(e.key)||(single&&e.key===' '&&e.shiftKey)){e.preventDefault();go(active-1)}else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(pages.length-1)}else if(e.key.toLowerCase()==='m'){e.preventDefault();openMenu()}else if(e.key.toLowerCase()==='f'){e.preventDefault();full()}});
-window.addEventListener('wheel',e=>{if(evidenceDialog.open||menuOpen&&mobileReading())return;showChrome();if(!single||e.ctrlKey||Math.abs(e.deltaY)<25||e.target.closest('.chrome,.drawer,.table-wrap,.sources'))return;const end=atBottom(), start=readingTop()<3;if((e.deltaY>0&&end)||(e.deltaY<0&&start)){if(Date.now()-lastWheel<650){e.preventDefault();return}const i=active+(e.deltaY>0?1:-1);if(i>=0&&i<pages.length){e.preventDefault();lastWheel=Date.now();go(i)}}},{passive:false});
+// Treat the inertia of a touchpad swipe as part of the same turn.
+let wheelTime=-Infinity,wheelDirection=0,wheelDistance=0,wheelTurned=false;
+window.addEventListener('wheel',e=>{
+ if(evidenceDialog.open||menuOpen&&mobileReading())return;
+ showChrome();
+ if(!single||e.ctrlKey||e.shiftKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.target.closest('.chrome,.drawer'))return;
+ const now=e.timeStamp,dir=Math.sign(e.deltaY);
+ if(dir!==wheelDirection||now-wheelTime>125){
+  wheelTurned=false;wheelDistance=0;wheelDirection=dir;
+ }
+ wheelTime=now;
+ if(wheelTurned){e.preventDefault();return}
+ const nested=e.target.closest('.table-wrap,.sources');
+ if(nested&&(mobileReading()||nested.scrollHeight>nested.clientHeight+1))return;
+ // Some slides fit except for the empty margin below the footer.
+ const atEdge=dir>0 ? atBottom()||(!mobileReading()&&readingArea.getBoundingClientRect().bottom<=innerHeight+1) : readingTop()<3;
+ if(!atEdge){wheelDistance=0;return}
+ const dest=active+dir;
+ if(dest<0||dest>=pages.length)return;
+ e.preventDefault();
+ wheelDistance+=Math.abs(e.deltaY)*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1);
+ if(wheelDistance<25)return;
+ wheelTurned=true;
+ go(dest);
+},{passive:false});
 // Native controls and vertical reading keep priority over slide gestures.
 const clickExclusions='a,button,input,select,textarea,label,summary,details,[role="button"],[role="link"],[contenteditable="true"],[data-jump],[data-enlarge],.chrome,.drawer,.menu-shade,.reveal-handle,dialog';
 let pressPoint=null,lastSwipe=0;
@@ -1573,11 +1705,31 @@ function renderTimer(){
  timer.setAttribute('aria-label',end?'처음부터 다시 자동 재생':running?'자동 넘김 일시정지':'자동 넘김 재생');
  timer.title=timer.getAttribute('aria-label')+' (P)';
 }
-function toggleAutoplay(){if(active===pages.length-1){autoplay=true;go(0);return;}if(!single){toggleMode();autoplay=true;}else autoplay=!autoplay;lastTick=performance.now();renderTimer();showChrome();}
-function tick(now){const delta=Math.min(250,Math.max(0,now-lastTick));lastTick=now;if(autoplay&&single&&!menuOpen&&!qrHold&&!document.hidden&&active<pages.length-1&&!pages[active].querySelector('details[open]')){elapsed+=delta;if(elapsed>=duration)go(active+1,{auto:true});else renderTimer();}requestAnimationFrame(tick);}
-timer.addEventListener('click',()=>{toggleAutoplay();timer.blur()});window.addEventListener('keydown',e=>{if(!evidenceDialog.open&&e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();toggleAutoplay();}});document.addEventListener('visibilitychange',()=>lastTick=performance.now());
+function toggleAutoplay(){if(active===pages.length-1){autoplay=true;go(0);return;}if(!single){toggleMode();autoplay=true;}else autoplay=!autoplay;syncClock();renderTimer();showChrome();}
+function shouldPlay(){
+ return autoplay&&single&&!menuOpen&&!qrHold&&!document.hidden&&active<pages.length-1&&!pages[active].querySelector('details[open]');
+}
+let clockHandle=0;
+function syncClock(now=performance.now()){
+ clearTimeout(clockHandle);
+ clockHandle=0;
+ if(!shouldPlay())return;
+ lastTick=now;
+ clockHandle=setTimeout(tick,Math.min(100,duration-elapsed));
+}
+function tick(){
+ clockHandle=0;
+ if(!shouldPlay())return;
+ const now=performance.now();
+ elapsed+=now-lastTick;
+ if(elapsed>=duration){go(active+1,{auto:true});return}
+ renderTimer();
+ syncClock(now);
+}
+timer.addEventListener('click',()=>{toggleAutoplay();timer.blur()});window.addEventListener('keydown',e=>{if(!evidenceDialog.open&&e.key.toLowerCase()==='p'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();toggleAutoplay();}});document.addEventListener('visibilitychange',()=>syncClock());
+body.addEventListener('toggle',e=>{if(e.target.matches('details'))syncClock()},true);
 // color legend toggles emphasis on the corresponding record and evaluation, pause while analyzing
-for(const slide of document.querySelectorAll('.case-slide')){slide.querySelectorAll('.case-key').forEach(btn=>btn.addEventListener('click',()=>{autoplay=false;renderTimer();const key=btn.dataset.filter, selected=slide.dataset.focus===key?'':key;slide.dataset.focus=selected;slide.querySelectorAll('.case-key').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));slide.querySelectorAll('[data-key]').forEach(el=>el.classList.toggle('dimmed',Boolean(selected)&&el.dataset.key!==selected));}));}
+for(const slide of document.querySelectorAll('.case-slide')){slide.querySelectorAll('.case-key').forEach(btn=>btn.addEventListener('click',()=>{autoplay=false;syncClock();renderTimer();const key=btn.dataset.filter, selected=slide.dataset.focus===key?'':key;slide.dataset.focus=selected;slide.querySelectorAll('.case-key').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===selected)));slide.querySelectorAll('[data-key]').forEach(el=>el.classList.toggle('dimmed',Boolean(selected)&&el.dataset.key!==selected));}));}
 
 document.querySelectorAll('[data-jump]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();a.blur();go(pages.findIndex(p=>p.id===a.dataset.jump))}));
 
@@ -1611,7 +1763,7 @@ larger.addEventListener('click',()=>setDocumentScale(documentScale+50));
 evidenceDialog.querySelector('.uni-lightbox-close').addEventListener('click',()=>evidenceDialog.close());
 evidenceDialog.addEventListener('click',e=>{if(e.target===evidenceDialog)evidenceDialog.close()});
 document.querySelectorAll('[data-enlarge]').forEach(button=>button.addEventListener('click',()=>{
- autoplay=false;renderTimer();
+ autoplay=false;syncClock();renderTimer();
  const im=button.parentElement.querySelector('img');
  const preview=im.currentSrc||im.src;
  pageImage.alt=im.alt;
@@ -1620,7 +1772,7 @@ document.querySelectorAll('[data-enlarge]').forEach(button=>button.addEventListe
  evidenceDialog.showModal();
  setDocumentScale(mobileReading()&&im.dataset.detail?200:100,true);
 }));
-const start=pages.findIndex(p=>'#'+p.id===location.hash);go(start>=0?start:0,{initial:true,instant:true});showChrome();requestAnimationFrame(tick);
+const start=pages.findIndex(p=>'#'+p.id===location.hash);go(start>=0?start:0,{initial:true,instant:true});showChrome();
 })();
 </script>
 </body>
