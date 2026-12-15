@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="light" name="color-scheme"/>
 <title>(교사용) 서류 작성에 대한 제언</title>
-<meta name="version" content="ver.20261215 - 02"/>
+<meta name="version" content="ver.20261215 - 03"/>
 <script>document.documentElement.classList.add('starting')</script>
 <style>
 @media screen {
@@ -1082,8 +1082,9 @@ function watchHighlights(){
  for(const m of marks)if(!m.classList.contains('lit'))highlightObserver.observe(m);
 }
 function revealVisible(){
- if(highlightObserver)return;
- const visible=(single?pageMarks[active]:pageMarks.flat()).filter(m=>{
+ const marks=single?pageMarks[active]:pageMarks.flatMap((list,i)=>pages[i].classList.contains('offstage')?[]:list);
+ const visible=marks.filter(m=>{
+  if(m.classList.contains('lit'))return false;
   const r=m.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight*.97;
  });
  visible.forEach(m=>m.classList.add('lit'));
@@ -1098,14 +1099,17 @@ function go(i,options={}){
    pages.forEach((s,j)=>s.hidden=j!==i);
    html.classList.remove('starting');
   }else if(i!==was){pages[was].hidden=true;p.hidden=false}
-  if(i!==was||options.initial)pageMarks[i].forEach(m=>m.classList.remove('lit'));
+  // Clear highlights on leaving a slide so returning to it plays the original reveal.
+  if(options.initial)pageMarks.flat().forEach(m=>m.classList.remove('lit'));
+  else if(i!==was)pageMarks[was].forEach(m=>m.classList.remove('lit'));
   prepare(i);update(i);watchHighlights();warmNext();
   if(resetScroll)window.scrollTo({top:0,behavior:'instant'});
  }else{
   update(i);scrollIntentUntil=Date.now()+850;
   p.scrollIntoView({block:'start',behavior:reduced||options.instant?'instant':'smooth'});
  }
- if(!highlightObserver)requestAnimationFrame(revealVisible);
+ if(single)requestAnimationFrame(()=>requestAnimationFrame(revealVisible));
+ else if(!highlightObserver)revealVisible();
  try{history.replaceState(null,'','#'+p.id)}catch(e){}
  if(!options.initial&&!options.auto)showChrome();
  timer.classList.toggle('at-end',i===pages.length-1);renderTimer();
