@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta content="light" name="color-scheme"/>
 <title>(교사용) 서류 작성에 대한 제언</title>
-<meta name="version" content="ver.20261215 - 03"/>
+<meta name="version" content="ver.20261215 - 04"/>
 <script>document.documentElement.classList.add('starting')</script>
 <style>
 @media screen {
@@ -750,7 +750,110 @@ svg.uni-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round
 @media(min-width:1001px) and (max-height:800px){.english-case .sheet-body{gap:9px}.english-case .english-original{font-size:clamp(14px,1.25vw,19px);line-height:1.75;padding:17px 24px}.english-original p{line-height:1.75}.english-map-row{padding-block:9px;font-size:clamp(13px,1.04vw,16px)}}
 @media(max-width:680px){#case-index .case-index-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 8px}#case-index .case-index-grid .english-index-link{grid-column:1/-1}#case-index .case-index-grid a>span{width:70px}.english-case .sheet-header h2{font-size:26px}.english-legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.english-legend .case-key{min-height:44px;font-size:11px}.english-case .english-original{font-size:15px;padding:15px;line-height:1.9}.english-map-head{display:none}.english-map-row{grid-template-columns:1fr;gap:9px;font-size:14px;padding:15px 10px}.english-map-label{grid-template-columns:32px 1fr}.english-orb{width:32px;height:32px}.english-map-scene:before,.english-map-why:before{display:block;color:#4c6593;font-size:11px;font-weight:850;margin-bottom:3px}.english-map-scene:before{content:'학생의 구체적인 장면'}.english-map-why:before{content:'평가 근거'}.english-summary{font-size:15px}.english-summary span{margin:0 .15em}}
 @media print{.english-map-row.dimmed{opacity:1}.english-next{display:none}}
-</style></head>
+</style><style>
+.phone-directions{display:none}
+@media screen{
+  html[data-view="mobile"] #view-guide :is(.view-layout,.view-tip>span,.view-tip>.icon,.sheet-header .num){display:none}
+  html[data-view="mobile"] #view-guide .sheet-header{margin-bottom:18px}
+  html[data-view="mobile"] #view-guide .sheet-header h2{font-size:clamp(26px,7.8vw,32px)}
+  html[data-view="mobile"] #view-guide .view-body{gap:14px}
+  html[data-view="mobile"] #view-guide .view-start{min-height:44px;padding:10px 20px;font-size:15px}
+  html[data-view="mobile"] .phone-directions{display:grid;gap:15px;width:100%}
+  .phone-step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px 10px;text-align:left;align-items:start}
+  .phone-step svg{width:30px;height:30px;fill:none;stroke:#2d479f;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .phone-step h3{margin:2px 0 4px;font-size:18px;line-height:1.4;color:#142655;font-weight:850}
+  .phone-step p{margin:0;font-size:15px;line-height:1.55;color:#30476b;letter-spacing:-.035em;word-break:keep-all;text-wrap:pretty}
+  .phone-step img{grid-column:2;width:min(100%,210px);height:auto;border-radius:12px;box-shadow:0 4px 14px #192a6124}
+  .phone-step:last-child img{width:min(100%,318px);border-radius:30px}
+}
+/* Compact touch navigation, sharing the presentation palette. */
+#formatSwitch{position:absolute;z-index:5;top:20px;right:22px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 16px;background:linear-gradient(120deg,#ffffff32,#dae6ff1c);color:#fff;border:0;border-radius:24px;font:700 14px/1.2 var(--font);cursor:pointer}
+#formatSwitch svg{width:19px;height:19px}
+#formatSwitch:focus-visible{outline:3px solid #ffdf79;outline-offset:3px}
+#formatSwitch:hover{background-color:#ffffff24}
+#formatSwitch .to-pc,html[data-view="mobile"] #formatSwitch .to-phone{display:none}
+html[data-view="mobile"] #formatSwitch .to-pc{display:block}
+@media print{#formatSwitch{display:none}}
+@media screen{
+ html[data-view="mobile"]{--bar-space:calc(59px + max(5px,env(safe-area-inset-bottom)));--side:max(8px,env(safe-area-inset-left),env(safe-area-inset-right));--rail-w:0px;--rail-gap:0px;background:#0a1139;overflow:hidden}
+ html[data-view="mobile"] body{width:100%;margin:0;min-height:0;height:100svh;height:100dvh;padding:0;overflow:hidden}
+ html[data-view="mobile"] main{
+   width:min(100%,490px);height:calc(100% - var(--bar-space));padding:8px var(--side) 0;
+   margin:0 auto;align-content:start;grid-auto-rows:max-content;gap:14px;
+   overflow:auto;overflow-anchor:none;overscroll-behavior:contain;scrollbar-width:none;scroll-padding-top:8px;
+ }
+ html[data-view="mobile"] main::-webkit-scrollbar{display:none}
+ html[data-view="mobile"] main :is(#cover,.sheet){min-height:calc(100svh - var(--bar-space) - 8px);min-height:calc(100dvh - var(--bar-space) - 8px);scroll-margin:0}
+ html[data-view="mobile"] .slide-footer{margin-bottom:0}
+ html[data-view="mobile"] .reveal-handle,html[data-view="mobile"] body:not(.menu-open) .drawer{display:none}
+ html[data-view="mobile"] body.menu-open .menu-shade{display:block!important;background:#0a133a69;opacity:1;pointer-events:auto;backdrop-filter:none}
+ html[data-view="mobile"] body.menu-open .drawer{
+  top:auto;left:50%;bottom:calc(var(--bar-space) + 5px);transform:translateX(-50%);
+  width:min(414px,calc(100vw - var(--side)*2));height:min(660px,calc(100dvh - var(--bar-space) - 22px));
+  padding:12px;border:0;border-radius:24px;gap:5px;
+  box-shadow:0 12px 42px #02072555,inset 0 1px 1px #e4edff5a;
+  background:linear-gradient(145deg,#304888fa,#15295af5 58%,#111d48fa);
+ }
+ html[data-view="mobile"] .drawer-head{height:42px;flex-direction:row;justify-content:space-between;padding-inline:10px 0}
+ html[data-view="mobile"] .drawer .drawer-close{height:40px;width:40px;border-radius:50%;background:#ffffff1a;box-shadow:none;color:white}
+ html[data-view="mobile"] .drawer-close .icon{display:none}
+ html[data-view="mobile"] .drawer-close::after{content:"×";font:400 26px/1 Arial}
+ html[data-view="mobile"] .nav-main{min-height:46px;padding:0 5px;gap:10px;border-radius:14px}
+ html[data-view="mobile"] .nav-main .nav-glyph{width:34px;flex-basis:34px;height:34px;border-radius:12px}
+ html[data-view="mobile"] .nav-main .nav-glyph .icon{height:19px;width:19px}
+ html[data-view="mobile"] .nav-main .nav-label{gap:3px}
+ html[data-view="mobile"] .nav-main .nav-name{font-size:15px}
+ html[data-view="mobile"] .nav-sub{display:flex;align-items:center;min-height:40px;font-size:14px;padding-inline:12px}
+ html[data-view="mobile"] .nav-group .nav-children{margin-left:36px}
+ html[data-view="mobile"] .drawer-actions button{min-height:40px}
+ html[data-view="mobile"] body .chrome{
+  left:50%;bottom:max(6px,env(safe-area-inset-bottom));transform:translateX(-50%)!important;
+  width:min(310px,calc(100% - 32px));min-width:0;max-width:none;display:grid;
+  grid-template-columns:1fr 1fr 1.25fr 1fr 1fr;gap:1px;padding:2px 5px;height:48px;
+  align-items:center;justify-items:center;opacity:1!important;pointer-events:auto!important;
+  background:linear-gradient(110deg,#3a5395f5,#20336ff2 50%,#16275ef5);border:none;border-radius:28px;
+  box-shadow:0 6px 21px #050d3944,inset 0 1px 1px #d7eaff59;backdrop-filter:none;-webkit-backdrop-filter:none;
+ }
+ html[data-view="mobile"] .chrome :is(.mode,.fullscreen,.nav-title,.nav-toggle span){display:none}
+ html[data-view="mobile"] .chrome :is(#prev,#next,.nav-toggle){
+   width:100%;min-width:0;height:44px;min-height:44px;padding:0;border-radius:24px;color:white;
+ }
+ html[data-view="mobile"] .chrome :is(#prev,#next) .icon{width:21px;height:21px}
+ html[data-view="mobile"] .chrome .nav-toggle{display:flex;background:#e0e8ff12;box-shadow:none}
+ html[data-view="mobile"] .chrome .nav-toggle[aria-pressed=true]{background:#e0e8ff33}
+ html[data-view="mobile"] .chrome .nav-toggle .icon{width:20px;height:20px}
+ html[data-view="mobile"] .chrome .page-counter{font:800 13px/1 var(--font);color:#f2f5ff;min-width:0;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+ html[data-view="mobile"] .chrome #autoplay{position:relative;inset:auto;width:44px;min-width:44px;height:44px;min-height:44px;background:none;box-shadow:none;color:white;border:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+ html[data-view="mobile"] #autoplay .timer-inner{display:flex;gap:0}
+ html[data-view="mobile"] #autoplay #timerIcon{display:grid;width:15px;height:15px}
+ html[data-view="mobile"] #autoplay #timerSeconds{font-size:9px;font-weight:750;line-height:1.1}
+ html[data-view="mobile"] #autoplay .timer-ring{inset:1px;width:42px;height:42px;stroke-width:3}
+ html[data-view="mobile"] #autoplay .timer-track{stroke:#ffffff40}
+ html[data-view="mobile"] #autoplay .timer-progress{stroke:#adceff}
+ html[data-view="mobile"] #cover{padding-top:62px}
+ html[data-view="mobile"] #cover .cover-access{width:clamp(130px,23dvh,200px)}
+ html[data-view="mobile"] #view-guide{padding-block:22px 16px}
+ html[data-view="mobile"] #view-guide .slide-footer{margin-top:16px}
+ html[data-view="mobile"] #formatSwitch{top:10px;right:12px;padding-inline:13px;min-height:41px;font-size:13px}
+ html[data-view="mobile"] .cover-copy h1{font-size:clamp(33px,10vw,46px)}
+ html[data-view="mobile"] .cover-copy .cover-sub{font-size:clamp(15px,4.2vw,18px);text-wrap:balance}
+ html[data-view="mobile"] .cover-copy .eyebrow{font-size:13px}
+}
+@media screen and (max-height:735px){
+ html[data-view="mobile"] #cover{padding-bottom:14px}
+ html[data-view="mobile"] .cover-layout{gap:12px}
+ html[data-view="mobile"] .cover-copy{gap:10px}
+ html[data-view="mobile"] #cover .slide-footer{margin-top:14px}
+ html[data-view="mobile"] .qr-card{padding:10px;gap:5px}
+}
+@media screen and (max-height:660px){
+ html[data-view="mobile"] #cover .cover-access{width:124px}
+ html[data-view="mobile"] .qr-card{padding:8px}
+ html[data-view="mobile"] #cover .slide-footer{margin-top:10px}
+}
+@media screen and (max-height:500px){html[data-view="mobile"] .drawer-footer{display:none}}
+</style>
+</head>
 <body class="present"><div aria-hidden="true" class="ambient-field"><i></i><i></i><i></i><svg preserveaspectratio="none" viewbox="0 0 1200 800"><path d="M-100 650 C220 370 550 850 1300 130"></path><path d="M-90 740 C330 480 730 780 1300 300"></path></svg></div>
 <a class="skip" href="#main">본문으로 이동</a>
 <svg aria-hidden="true" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
@@ -783,6 +886,10 @@ svg.uni-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round
 </svg>
 <main aria-label="학교생활기록부 작성 가이드" id="main">
 <section class="sheet hero cover" data-group="0" data-nav="인트로" data-short="인트로" id="cover"><div aria-hidden="true" class="dream-layer"><div class="dream-ribbon r1"></div><div class="dream-ribbon r2"></div><div class="dream-ribbon r3"></div><div class="dream-stars"></div></div>
+<button id="formatSwitch" type="button">
+<svg class="to-phone" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18.5h4"/></svg>
+<svg class="to-pc" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>
+<span>모바일 버전</span></button>
 <div class="cover-layout">
 <div class="cover-copy">
 <p class="eyebrow"><img decoding="async" alt="" class="cover-brand-icon" src="assets/ryan-c61ef44646.png"/>2026 교사 연수</p>
@@ -801,6 +908,23 @@ svg.uni-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round
 <div aria-hidden="true" class="dream-layer"><div class="dream-ribbon r1"></div><div class="dream-ribbon r2"></div><div class="dream-ribbon r3"></div><div class="dream-stars"></div></div>
 <header class="sheet-header"><div class="num"><svg aria-hidden="true" class="chapter-icon"><use href="#i-present"></use></svg><span>HOW TO VIEW</span></div><div><h2>열람하는 방법</h2></div></header>
 <div class="sheet-body view-body">
+<div class="phone-directions">
+  <div class="phone-step">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 10V6a2 2 0 1 1 4 0v6-2a1.7 1.7 0 0 1 3.4 0v2a1.7 1.7 0 0 1 3.4 0v1a1.6 1.6 0 0 1 3 .8v2.4a6 6 0 0 1-6 6H12a6 6 0 0 1-4-1.8l-5-5a2 2 0 0 1 3-2.6l2 2V9M4 8a6 6 0 0 1 12-2"/></svg>
+    <div><h3>한 장씩 넘기기</h3><p>화면을 <mark>누르거나 왼쪽으로 밀면</mark> 다음 장으로, 오른쪽으로 밀면 앞 장으로 넘어갑니다.</p></div>
+    <img src="assets/phone-page-91385749bb.png" alt="본문을 누르면 다음 장으로 넘어가는 모바일 화면" width="756" height="388" loading="lazy" decoding="async"/>
+  </div>
+  <div class="phone-step">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <div><h3>원하는 주제 찾기</h3><p>왼쪽 아래 <mark>세 줄 버튼</mark>을 눌러 주제를 고르세요. 소제목이 펼쳐지면 읽을 부분을 누르세요.</p></div>
+    <img src="assets/phone-menu-fa22e9f977.png" alt="세 줄 버튼을 누르면 열리는 발표 목록" width="748" height="430" loading="lazy" decoding="async"/>
+  </div>
+  <div class="phone-step">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 8.5v7m5-7v7"/></svg>
+    <div><h3>잠시 멈추기</h3><p>15초마다 한 장씩 넘어갑니다. <mark>오른쪽 아래 동그란 버튼</mark>을 눌러 멈추거나 다시 시작하세요.</p></div>
+    <img src="assets/phone-bar-11713dffbf.png" alt="아래쪽에 나란히 놓인 목록, 이전 장, 쪽수, 다음 장, 자동 넘김 버튼" width="636" height="108" loading="lazy" decoding="async"/>
+  </div>
+</div>
 <div class="view-layout">
 <figure class="view-demo">
 <div class="view-preview"><img decoding="async" loading="lazy" alt="실제 발표 화면: 본문을 클릭하여 다음 슬라이드로 이동하고, 하단 메뉴 또는 오른쪽 아래 자동 재생 버튼으로 제어합니다." src="assets/presentation-c98527e02d.jpg"/><span class="view-click-callout"><svg aria-hidden="true" fill="none" viewbox="0 0 32 32"><path d="M8 4l17 15-9 1-4 8z" fill="white" stroke="#122557" stroke-linejoin="round" stroke-width="1.7"></path><path d="M23 4v6M30 9l-4 3" stroke="#ffd85d" stroke-linecap="round" stroke-width="2.2"></path></svg>본문 클릭</span></div>
@@ -1017,18 +1141,64 @@ const groups=[['INTRO','인트로'],['WHY','서류 작성의 중요성'],['TIP 0
 let autoplay=true, elapsed=0, lastTick=performance.now(), active=0,single=true,hideTimer=0,toastTimer=0,tracking=false,menuOpen=false,lastWheel=0,touchStart=null,scrollIntentUntil=0,highlightObserver=null;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, pad=n=>String(n).padStart(2,'0');
 html.classList.add('js');
+// Use the same breakpoints for automatic, mobile and desktop reading.
+const layoutQuery=matchMedia('(max-width:680px), (max-height:500px) and (max-width:1000px) and (pointer:coarse)');
+const viewport=document.querySelector('meta[name="viewport"]'), nativeViewport=viewport.content;
+const formatSwitch=document.getElementById('formatSwitch');
+const screenRules=[];
+for(const style of document.querySelectorAll('style')){
+ for(const rule of style.sheet.cssRules){
+  if(rule.type===CSSRule.MEDIA_RULE&&/width:/.test(rule.media.mediaText))
+   screenRules.push([rule,rule.media.mediaText]);
+ }
+}
+let choice=new URLSearchParams(location.search).get('view');
+function applyFormat(){
+ const compact=choice==='mobile'||(choice!=='pc'&&layoutQuery.matches);
+ const mode=compact?'mobile':'pc';
+ if(html.dataset.view===mode)return;
+ html.dataset.view=mode;
+ const player=document.getElementById('autoplay');
+ if(compact)chrome.append(player);else chrome.after(player);
+ if(menuOpen)closeMenu(false);
+ viewport.content=choice==='pc'?'width=1280, viewport-fit=cover':nativeViewport;
+ // A manual switch uses the existing phone styles even on a wide screen.
+ for(const [rule,query] of screenRules){
+  const selected=compact?query.replace(/\((min|max)-width:\s*(\d+)px\)/g,(all,side,n)=>{
+   if(+n<480)return all;
+   const matches=side==='min'?480>=+n:480<=+n;
+   return matches?'(min-width: 0px)':'(max-width: 0px)';
+  }):query;
+  if(rule.media.mediaText!==selected)rule.media.mediaText=selected;
+ }
+ formatSwitch.querySelector('span').textContent=compact?'PC 버전':'모바일 버전';
+}
+formatSwitch.addEventListener('click',()=>{
+ choice=html.dataset.view==='mobile'?'pc':'mobile';
+ const url=new URL(location.href);
+ url.searchParams.set('view',choice);
+ try{history.replaceState(null,'',url)}catch{}
+ applyFormat();
+ syncMenu();
+ readingArea.scrollTop=0;
+ window.scrollTo({top:0,behavior:'instant'});
+ formatSwitch.blur();
+});
+layoutQuery.addEventListener('change',()=>{applyFormat();syncMenu()});
+applyFormat();
+
 const groupIcons=['i-present','i-chart','i-spark','i-book','i-layout','i-book','i-target','i-balance','i-link','i-scan','i-check','i-book','i-spark'];
 const railButton=drawer.querySelector('.drawer-close');
 let pinned=false,hovered=false,suppressHover=false,nearBottom=false,railLeaveTimer=0;
-function link(page,cls,label,g){const a=document.createElement('a');a.href='#'+page.id;a.dataset.target=page.id;a.dataset.group=g;a.className=cls;a.title=label;a.setAttribute('aria-label',label);if(cls==='nav-main'){const icon=document.createElement('span');icon.className='nav-glyph';icon.innerHTML='<svg class="icon" aria-hidden="true"><use href="#'+groupIcons[g]+'"></use></svg>';const wrap=document.createElement('span');wrap.className='nav-label';const tag=document.createElement('span');tag.className='tag';tag.textContent=groups[g][0];const title=document.createElement('span');title.className='nav-name';title.textContent=label;wrap.append(tag,title);a.append(icon,wrap)}else a.append(document.createTextNode(label));a.addEventListener('click',e=>{e.preventDefault();go(pages.indexOf(page));if(!pinned&&e.pointerType==='touch'){hovered=false;syncMenu()}if(document.activeElement===a)a.blur()});return a}
+function link(page,cls,label,g){const a=document.createElement('a');a.href='#'+page.id;a.dataset.target=page.id;a.dataset.group=g;a.className=cls;a.title=label;a.setAttribute('aria-label',label);if(cls==='nav-main'){const icon=document.createElement('span');icon.className='nav-glyph';icon.innerHTML='<svg class="icon" aria-hidden="true"><use href="#'+groupIcons[g]+'"></use></svg>';const wrap=document.createElement('span');wrap.className='nav-label';const tag=document.createElement('span');tag.className='tag';tag.textContent=groups[g][0];const title=document.createElement('span');title.className='nav-name';title.textContent=label;wrap.append(tag,title);a.append(icon,wrap)}else a.append(document.createTextNode(label));a.addEventListener('click',e=>{e.preventDefault();go(pages.indexOf(page));if(html.dataset.view==="mobile"&&(a.classList.contains("nav-sub")||!a.parentElement.querySelector(".nav-children")))closeMenu(false);else if(!pinned&&e.pointerType==='touch'){hovered=false;syncMenu()}if(document.activeElement===a)a.blur()});return a}
 groups.forEach((g,i)=>{const ps=pages.filter(p=>Number(p.dataset.group)===i);if(!ps.length)return;const div=document.createElement('div');div.className='nav-group';div.append(link(ps[0],'nav-main',g[1],i));if(ps.length>1){const sub=document.createElement('div');sub.className='nav-children';ps.forEach(p=>sub.append(link(p,'nav-sub',p.dataset.nav,i)));div.append(sub)}nav.append(div)});
 function showChrome(){if(!body.classList.contains('chrome-visible'))body.classList.add('chrome-visible');clearTimeout(hideTimer);hideTimer=setTimeout(()=>{if(nearBottom||chrome.matches(':hover')||chrome.contains(document.activeElement)){showChrome();return;}body.classList.remove('chrome-visible')},2400)}
 function keepActiveVisible(){const a=nav.querySelector(menuOpen?'.active':'.nav-main.group-active');if(!a)return;const ar=a.getBoundingClientRect(),nr=nav.getBoundingClientRect();if(ar.bottom>nr.bottom)nav.scrollTop+=ar.bottom-nr.bottom+5;else if(ar.top<nr.top)nav.scrollTop-=nr.top-ar.top+5;}
-function syncMenu(){menuOpen=pinned||hovered;body.classList.toggle('menu-open',menuOpen);body.classList.toggle('menu-pinned',pinned);drawer.inert=false;drawer.removeAttribute('aria-hidden');for(const btn of [toggle,railButton]){btn.setAttribute('aria-expanded',String(menuOpen));btn.setAttribute('aria-pressed',String(pinned));btn.title=pinned?'목록 고정 해제':'목록 보기 고정';btn.setAttribute('aria-label',btn.title)}requestAnimationFrame(keepActiveVisible);if(menuOpen)setTimeout(keepActiveVisible,340)}
+function syncMenu(){menuOpen=pinned||hovered;body.classList.toggle('menu-open',menuOpen);body.classList.toggle('menu-pinned',pinned);drawer.inert=false;drawer.removeAttribute('aria-hidden');for(const btn of [toggle,railButton]){btn.setAttribute('aria-expanded',String(menuOpen));btn.setAttribute('aria-pressed',String(pinned));btn.title=pinned?'목록 고정 해제':'목록 보기 고정';if(html.dataset.view==='mobile')btn.title=menuOpen?'목록 닫기':'목록 보기';btn.setAttribute('aria-label',btn.title)}requestAnimationFrame(keepActiveVisible);if(menuOpen)setTimeout(keepActiveVisible,340)}
 function openMenu(){pinned=!pinned;if(!pinned){hovered=false;suppressHover=drawer.matches(':hover')}else suppressHover=false;syncMenu();showChrome()}
 function closeMenu(restore=true){pinned=false;hovered=false;suppressHover=drawer.matches(':hover');syncMenu();if(restore){toggle.focus({preventScroll:true})}else if(drawer.contains(document.activeElement))document.activeElement.blur();showChrome()}
-drawer.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||suppressHover)return;clearTimeout(railLeaveTimer);railLeaveTimer=0;hovered=true;syncMenu();showChrome()});drawer.addEventListener('pointerleave',()=>{clearTimeout(railLeaveTimer);railLeaveTimer=setTimeout(()=>{railLeaveTimer=0;if(!drawer.matches(':hover')){hovered=false;suppressHover=false;syncMenu()}},180)});
-drawer.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')&&!suppressHover){hovered=true;syncMenu()}});drawer.addEventListener('focusout',e=>{if(!drawer.contains(e.relatedTarget)&&!drawer.matches(':hover')){hovered=false;suppressHover=false;syncMenu()}});
+drawer.addEventListener('pointerenter',e=>{if(html.dataset.view==='mobile'||e.pointerType==='touch'||suppressHover)return;clearTimeout(railLeaveTimer);railLeaveTimer=0;hovered=true;syncMenu();showChrome()});drawer.addEventListener('pointerleave',()=>{clearTimeout(railLeaveTimer);railLeaveTimer=setTimeout(()=>{railLeaveTimer=0;if(!drawer.matches(':hover')){hovered=false;suppressHover=false;syncMenu()}},180)});
+drawer.addEventListener('focusin',e=>{if(html.dataset.view!=='mobile'&&e.target.matches(':focus-visible')&&!suppressHover){hovered=true;syncMenu()}});drawer.addEventListener('focusout',e=>{if(!drawer.contains(e.relatedTarget)&&!drawer.matches(':hover')){hovered=false;suppressHover=false;syncMenu()}});
 syncMenu();
 const pageMarks=pages.map(p=>[...p.querySelectorAll('mark')]);
 const pageImages=pages.map(p=>[...p.querySelectorAll('img')]);
@@ -1054,8 +1224,10 @@ function update(i){
  cancelAnimationFrame(navFrame);
  navFrame=requestAnimationFrame(keepActiveVisible);
 }
-function prepare(i){
+function prepare(i,printing=false){
  for(const img of pageImages[i]||[]){
+  if(!printing&&img.closest('.view-layout')&&mobileReading())continue;
+  if(img.closest('.phone-directions')&&!mobileReading())continue;
   if(img.loading==='lazy')img.loading='eager';
   if(!img.complete)img.decode?.().catch(()=>{});
  }
@@ -1085,15 +1257,20 @@ function revealVisible(){
  const marks=single?pageMarks[active]:pageMarks.flatMap((list,i)=>pages[i].classList.contains('offstage')?[]:list);
  const visible=marks.filter(m=>{
   if(m.classList.contains('lit'))return false;
-  const r=m.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<innerHeight*.97;
+  const r=m.getBoundingClientRect();return r.height&&r.bottom>0&&r.top<(mobileReading()?readingArea.clientHeight:innerHeight*.97);
  });
  visible.forEach(m=>m.classList.add('lit'));
 }
+const readingArea=document.getElementById('main');
+const mobileReading=()=>html.dataset.view==='mobile';
+const readingTop=()=>mobileReading()?readingArea.scrollTop:window.scrollY;
+const atBottom=()=>mobileReading()?readingArea.scrollTop+readingArea.clientHeight>=readingArea.scrollHeight-4:scrollY+innerHeight>=document.documentElement.scrollHeight-4;
+readingArea.addEventListener('scroll',()=>{if(!tracking){tracking=true;requestAnimationFrame(track)}},{passive:true});
 function go(i,options={}){
  if(i<0||i>=pages.length)return;
  elapsed=0;
  const was=active,p=pages[i];
- const resetScroll=single&&(options.initial||scrollY>0);
+ const resetScroll=single&&(options.initial||readingTop()>0);
  if(single){
   if(options.initial){
    pages.forEach((s,j)=>s.hidden=j!==i);
@@ -1103,7 +1280,7 @@ function go(i,options={}){
   if(options.initial)pageMarks.flat().forEach(m=>m.classList.remove('lit'));
   else if(i!==was)pageMarks[was].forEach(m=>m.classList.remove('lit'));
   prepare(i);update(i);watchHighlights();warmNext();
-  if(resetScroll)window.scrollTo({top:0,behavior:'instant'});
+  if(resetScroll)(mobileReading()?readingArea:window).scrollTo({top:0,behavior:'instant'});
  }else{
   update(i);scrollIntentUntil=Date.now()+850;
   p.scrollIntoView({block:'start',behavior:reduced||options.instant?'instant':'smooth'});
@@ -1123,7 +1300,7 @@ function track(){
   const mid=(low+high)>>1;
   if(pages[mid].getBoundingClientRect().top<=line)low=mid;else high=mid;
  }
- const i=scrollY+innerHeight>=document.documentElement.scrollHeight-4?pages.length-1:low;
+ const i=atBottom()?pages.length-1:low;
  if(i!==active){update(i);renderTimer();try{history.replaceState(null,'','#'+pages[i].id)}catch(e){}}
 }
 function toggleMode(){single=!single;body.classList.toggle('present',single);body.classList.toggle('scroll',!single);html.classList.toggle('scroll-mode',!single);document.querySelectorAll('.mode-toggle').forEach(b=>{b.querySelector('use').setAttribute('href',single?'#i-scroll':'#i-present');b.querySelector('span').textContent=single?'스크롤 보기':'발표 보기';b.title=single?'스크롤 보기':'발표 보기';b.setAttribute('aria-label',b.title)});if(single)nearPages?.disconnect();
@@ -1139,14 +1316,14 @@ function notify(t){toast.textContent=t;toast.classList.add('show');clearTimeout(
 function full(){if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>notify('브라우저의 전체 화면 기능을 이용해 주세요.'));else notify('브라우저의 전체 화면 기능을 이용해 주세요.')}
 document.querySelector('.cover-start').addEventListener('click',()=>{go(pages.findIndex(p=>p.id==='view-guide'));document.querySelector('.cover-start').blur()});
 prev.addEventListener('click',()=>{go(active-1);prev.blur()});next.addEventListener('click',()=>{go(active+1);next.blur()});toggle.addEventListener('click',()=>{openMenu();toggle.blur()});railButton.addEventListener('click',()=>{openMenu();railButton.blur()});document.querySelector('.menu-shade').addEventListener('click',()=>closeMenu(false));handle.addEventListener('click',()=>{showChrome();handle.blur()});document.querySelectorAll('.mode-toggle').forEach(b=>b.addEventListener('click',()=>{toggleMode();b.blur()}));document.querySelector('.fullscreen').addEventListener('click',()=>{full();document.querySelector('.fullscreen').blur()});document.querySelector('.print-btn').addEventListener('click',async()=>{
- closeMenu(false);pages.forEach((_,i)=>prepare(i));
- await Promise.allSettled(pageImages.flat().map(img=>img.decode?.()));
+ closeMenu(false);pages.forEach((_,i)=>prepare(i,true));
+ await Promise.allSettled(pageImages.flat().filter(img=>!img.closest(".phone-directions")).map(img=>img.decode?.()));
  window.print();
 });
-window.addEventListener('beforeprint',()=>pages.forEach((_,i)=>prepare(i)));document.querySelector('.check-reset').addEventListener('click',()=>document.querySelectorAll('#checklistItems input').forEach(c=>c.checked=false));
-window.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;nearBottom=e.clientY>innerHeight-90;showChrome();const r=drawer.getBoundingClientRect();const inY=e.clientY>=r.top-18&&e.clientY<=r.bottom+18;const near=inY&&e.clientX<=r.right+22&&e.clientX>=Math.max(0,r.left-20);if(near){clearTimeout(railLeaveTimer);railLeaveTimer=0;if(!hovered&&!pinned&&!suppressHover){hovered=true;syncMenu()}}else{if(suppressHover&&!drawer.matches(':hover'))suppressHover=false;if(hovered&&!pinned&&!railLeaveTimer){railLeaveTimer=setTimeout(()=>{railLeaveTimer=0;if(!drawer.matches(':hover')){hovered=false;syncMenu()}},180)}}},{passive:true});window.addEventListener('pointerout',e=>{if(!e.relatedTarget){nearBottom=false;hovered=false;suppressHover=false;clearTimeout(railLeaveTimer);railLeaveTimer=0;syncMenu();showChrome()}},{passive:true});handle.addEventListener('pointerenter',showChrome,{passive:true});chrome.addEventListener('pointerenter',showChrome,{passive:true});window.addEventListener('pointerdown',showChrome,{passive:true});window.addEventListener('scroll',()=>{showChrome();if(!tracking){tracking=true;requestAnimationFrame(track)}},{passive:true});window.addEventListener('resize',()=>{if(!tracking){tracking=true;requestAnimationFrame(track)}});
+window.addEventListener('beforeprint',()=>pages.forEach((_,i)=>prepare(i,true)));document.querySelector('.check-reset').addEventListener('click',()=>document.querySelectorAll('#checklistItems input').forEach(c=>c.checked=false));
+window.addEventListener('pointermove',e=>{if(html.dataset.view==='mobile'||e.pointerType==='touch')return;nearBottom=e.clientY>innerHeight-90;showChrome();const r=drawer.getBoundingClientRect();const inY=e.clientY>=r.top-18&&e.clientY<=r.bottom+18;const near=inY&&e.clientX<=r.right+22&&e.clientX>=Math.max(0,r.left-20);if(near){clearTimeout(railLeaveTimer);railLeaveTimer=0;if(!hovered&&!pinned&&!suppressHover){hovered=true;syncMenu()}}else{if(suppressHover&&!drawer.matches(':hover'))suppressHover=false;if(hovered&&!pinned&&!railLeaveTimer){railLeaveTimer=setTimeout(()=>{railLeaveTimer=0;if(!drawer.matches(':hover')){hovered=false;syncMenu()}},180)}}},{passive:true});window.addEventListener('pointerout',e=>{if(!e.relatedTarget){nearBottom=false;hovered=false;suppressHover=false;clearTimeout(railLeaveTimer);railLeaveTimer=0;syncMenu();showChrome()}},{passive:true});handle.addEventListener('pointerenter',showChrome,{passive:true});chrome.addEventListener('pointerenter',showChrome,{passive:true});window.addEventListener('pointerdown',showChrome,{passive:true});window.addEventListener('scroll',()=>{showChrome();if(!tracking){tracking=true;requestAnimationFrame(track)}},{passive:true});window.addEventListener('resize',()=>{if(!tracking){tracking=true;requestAnimationFrame(track)}});
 window.addEventListener('keydown',e=>{showChrome();if(e.key==='Escape'){if(menuOpen){closeMenu();e.preventDefault()}else{nearBottom=false;clearTimeout(hideTimer);body.classList.remove('chrome-visible');if(chrome.contains(document.activeElement))document.activeElement.blur()}return}if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','TEXTAREA','SELECT','BUTTON','A','SUMMARY'].includes(document.activeElement.tagName))return;if(['ArrowRight','PageDown'].includes(e.key)||(single&&e.key===' '&&!e.shiftKey)){e.preventDefault();go(active+1)}else if(['ArrowLeft','PageUp'].includes(e.key)||(single&&e.key===' '&&e.shiftKey)){e.preventDefault();go(active-1)}else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(pages.length-1)}else if(e.key.toLowerCase()==='m'){e.preventDefault();openMenu()}else if(e.key.toLowerCase()==='f'){e.preventDefault();full()}});
-window.addEventListener('wheel',e=>{showChrome();if(!single||e.ctrlKey||Math.abs(e.deltaY)<25||e.target.closest('.chrome,.drawer,.table-wrap,.sources'))return;const end=window.scrollY+innerHeight>=document.documentElement.scrollHeight-3, start=window.scrollY<3;if((e.deltaY>0&&end)||(e.deltaY<0&&start)){if(Date.now()-lastWheel<650){e.preventDefault();return}const i=active+(e.deltaY>0?1:-1);if(i>=0&&i<pages.length){e.preventDefault();lastWheel=Date.now();go(i)}}},{passive:false});
+window.addEventListener('wheel',e=>{showChrome();if(!single||e.ctrlKey||Math.abs(e.deltaY)<25||e.target.closest('.chrome,.drawer,.table-wrap,.sources'))return;const end=atBottom(), start=readingTop()<3;if((e.deltaY>0&&end)||(e.deltaY<0&&start)){if(Date.now()-lastWheel<650){e.preventDefault();return}const i=active+(e.deltaY>0?1:-1);if(i>=0&&i<pages.length){e.preventDefault();lastWheel=Date.now();go(i)}}},{passive:false});
 window.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('.chrome,.drawer,.table-wrap,.sources,input,button,a')){touchStart=null;return}touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});window.addEventListener('touchend',e=>{if(!touchStart||!single)return;const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.6){lastSwipe=Date.now();go(active+(dx<0?1:-1))}},{passive:true});
 
 // PPT-style single-click advancement, limited to the presentation surface.
